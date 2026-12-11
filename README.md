@@ -113,12 +113,6 @@ ros2-robot/
 - `--safe` 扫描的是**整个文件文本**：给 `--file` 用的脚本里避免出现 `sudo`、`apt install`、裸 `>` 字样
 - 不用 ControlMaster：Windows OpenSSH 多路复用支持不确定，每条命令一次独立连接（约 1 秒开销）
 
-## 验证状态
-
-- 本地逻辑全部验证：拦截/放行、超时（exit 124）、截断（256 KB）、引号穿透、别名解析
-- 用"假 ssh"（`PATH` 劫持）离线验证了远端脚本拼装，无需真机
-- 真机 ROS2 环境验证待做（需要一台装了 ROS2 的机器）
-
 ## License
 
 [MIT](LICENSE)
