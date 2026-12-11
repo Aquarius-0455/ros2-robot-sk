@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo-charm.svg" width="96" alt="ros2-robot logo" />
+<img src="assets/logo-sparkle.svg" width="96" alt="ros2-robot logo" />
 
 # ros2-robot
 
