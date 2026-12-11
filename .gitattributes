@@ -1,0 +1,2 @@
+# 全仓库统一 LF：.sh 脚本若被转成 CRLF，在 bash 下会报 $'\r': command not found
+* text=auto eol=lf
