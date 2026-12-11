@@ -1,8 +1,12 @@
+<div align="center">
+
+<img src="assets/logo.svg" width="96" alt="ros2-robot logo" />
+
 # ros2-robot
 
-![ros2-robot logo](assets/logo.svg)
-
 一个 Claude Code Skill：让 AI 直接通过 SSH 操作远端 Linux/Ubuntu 机器人的 ROS2 环境——查节点、读话题、排 TF、跑 colcon、看日志。只读操作默认放行，会让机器人动起来的操作必须先问你。
+
+</div>
 
 ## 特性
 
