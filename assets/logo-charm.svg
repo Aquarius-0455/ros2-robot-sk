@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128">
+  <defs>
+    <linearGradient id="porcelain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdfaf3"/>
+      <stop offset="100%" stop-color="#e6ddca"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0c96a"/>
+      <stop offset="100%" stop-color="#c9962f"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#222b3d"/>
+      <stop offset="100%" stop-color="#10151f"/>
+    </linearGradient>
+    <linearGradient id="eye" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe3a1"/>
+      <stop offset="100%" stop-color="#f4b942"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 天线（金杆 + 朱红头） -->
+  <rect x="15.35" y="4.0" width="1.3" height="3.6" rx="0.65" fill="url(#gold)"/>
+  <circle cx="16" cy="3.1" r="2.0" fill="#d7263d"/>
+  <circle cx="15.4" cy="2.5" r="0.5" fill="#ffffff" opacity="0.75"/>
+
+  <!-- 耳钉（金环红心） -->
+  <circle cx="3.9" cy="15.8" r="1.8" fill="url(#gold)"/>
+  <circle cx="3.9" cy="15.8" r="0.6" fill="#d7263d"/>
+  <circle cx="28.1" cy="15.8" r="1.8" fill="url(#gold)"/>
+  <circle cx="28.1" cy="15.8" r="0.6" fill="#d7263d"/>
+
+  <!-- 瓷白头（金边） -->
+  <rect x="4.6" y="7" width="22.8" height="19.6" rx="7.4"
+        fill="url(#porcelain)" stroke="#cdbfa2" stroke-width="0.5"/>
+
+  <!-- 釉面高光 + 额前金线 -->
+  <ellipse cx="11.5" cy="9.8" rx="4.2" ry="1.4" fill="#ffffff" opacity="0.55"/>
+  <path d="M9.8 9.9 H22.2" stroke="#d9b45e" stroke-width="0.5" stroke-linecap="round" opacity="0.9"/>
+
+  <!-- 墨色屏幕（金边） -->
+  <rect x="8.6" y="11.2" width="14.8" height="11.4" rx="3.7"
+        fill="url(#ink)" stroke="#e6b85c" stroke-width="0.45"/>
+
+  <!-- 琥珀眼 -->
+  <circle cx="12.5" cy="15.1" r="1.35" fill="url(#eye)"/>
+  <circle cx="19.5" cy="15.1" r="1.35" fill="url(#eye)"/>
+  <circle cx="12.9" cy="14.6" r="0.4" fill="#ffffff" opacity="0.85"/>
+  <circle cx="19.9" cy="14.6" r="0.4" fill="#ffffff" opacity="0.85"/>
+
+  <!-- 金色终端提示符 >_ -->
+  <path d="M13 18.4 14.9 19.9 13 21.4" fill="none" stroke="#f4c95d" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16.7 21.4h2.8" fill="none" stroke="#f4c95d" stroke-width="1.25" stroke-linecap="round"/>
+
+  <!-- 墨色轮子 + 金轴 -->
+  <ellipse cx="11.6" cy="28.9" rx="3.3" ry="1.7" fill="#1b2230"/>
+  <ellipse cx="11.6" cy="28.9" rx="1.2" ry="0.6" fill="url(#gold)"/>
+  <ellipse cx="20.4" cy="28.9" rx="3.3" ry="1.7" fill="#1b2230"/>
+  <ellipse cx="20.4" cy="28.9" rx="1.2" ry="0.6" fill="url(#gold)"/>
+</svg>
