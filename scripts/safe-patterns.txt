@@ -1,0 +1,78 @@
+# safe-patterns.txt — 只读模式（--safe）拒绝执行的命令模式
+#
+# 每行一条 POSIX 扩展正则（grep -Eqi 匹配，忽略大小写）。
+# 空行和 # 开头的行忽略。
+# 命中任意一条即拒绝执行，且不连接远端。
+#
+# 这是「单一真源」：ros2-ssh.sh 用它做技术拦截，SKILL.md 的安全边界说明也对应这份清单。
+#
+# 注意：这是黑名单，只能防误操作，不能防蓄意绕过。
+# 真正需要执行危险命令时，去掉 --safe 并先向用户说明意图、等确认。
+
+# ---- 提权 ----
+(^|[;&|(]|[[:space:]])sudo([[:space:]]|$)
+(^|[;&|(]|[[:space:]])su([[:space:]]|$)
+(^|[;&|(]|[[:space:]])doas([[:space:]]|$)
+
+# ---- 删除 / 覆盖 ----
+(^|[;&|(]|[[:space:]])rm([[:space:]]|$)
+(^|[;&|(]|[[:space:]])rmdir([[:space:]]|$)
+(^|[;&|(]|[[:space:]])mv([[:space:]]|$)
+(^|[;&|(]|[[:space:]])dd([[:space:]]|$)
+(^|[;&|(]|[[:space:]])shred([[:space:]]|$)
+(^|[;&|(]|[[:space:]])truncate([[:space:]]|$)
+mkfs
+wipefs
+fdisk
+parted
+(^|[;&|(]|[[:space:]])tee([[:space:]]|$)
+sed[[:space:]]+(-[a-zA-Z]*i|--in-place)
+
+# ---- 进程 / 系统状态 ----
+(^|[;&|(]|[[:space:]])kill([[:space:]]|$)
+(^|[;&|(]|[[:space:]])killall([[:space:]]|$)
+(^|[;&|(]|[[:space:]])pkill([[:space:]]|$)
+(^|[;&|(]|[[:space:]])reboot([[:space:]]|$)
+(^|[;&|(]|[[:space:]])shutdown([[:space:]]|$)
+(^|[;&|(]|[[:space:]])halt([[:space:]]|$)
+(^|[;&|(]|[[:space:]])poweroff([[:space:]]|$)
+(^|[;&|(]|[[:space:]])init([[:space:]]|$)
+systemctl[[:space:]]+(start|stop|restart|reload|enable|disable|mask|unmask|daemon-reload)
+
+# ---- 权限 ----
+(^|[;&|(]|[[:space:]])chmod([[:space:]]|$)
+(^|[;&|(]|[[:space:]])chown([[:space:]]|$)
+(^|[;&|(]|[[:space:]])chgrp([[:space:]]|$)
+(^|[;&|(]|[[:space:]])passwd([[:space:]]|$)
+(^|[;&|(]|[[:space:]])useradd([[:space:]]|$)
+(^|[;&|(]|[[:space:]])userdel([[:space:]]|$)
+
+# ---- 重定向写文件（放行 2>&1 / &> / >& 这类 fd 复制）----
+[^0-9&]>>?
+
+# ---- 管道进 shell（下载即执行）----
+\|[[:space:]]*(sudo[[:space:]]+)?(ba|z|k)?sh([[:space:]]|$)
+\|[[:space:]]*(sudo[[:space:]]+)?python[0-9.]*([[:space:]]|$)
+curl[^|]*\|[[:space:]]*(ba)?sh
+wget[^|]*\|[[:space:]]*(ba)?sh
+
+# ---- 版本控制写操作 ----
+git[[:space:]]+(push|reset[[:space:]]+--hard|clean[[:space:]]+-[a-zA-Z]*f|checkout[[:space:]]+--)
+
+# ---- 包管理 ----
+(apt|apt-get|aptitude|yum|dnf|zypper|snap)[[:space:]]+(install|remove|purge|upgrade|dist-upgrade|autoremove)
+pip3?[[:space:]]+(install|uninstall)
+npm[[:space:]]+(install|uninstall|publish)
+
+# ---- ROS2：会让机器人真的动起来 / 改变运行状态 ----
+ros2[[:space:]]+topic[[:space:]]+pub
+ros2[[:space:]]+service[[:space:]]+call
+ros2[[:space:]]+action[[:space:]]+send_goal
+ros2[[:space:]]+launch([[:space:]]|$)
+ros2[[:space:]]+run([[:space:]]|$)
+ros2[[:space:]]+param[[:space:]]+(set|load)
+ros2[[:space:]]+bag[[:space:]]+(record|play)
+ros2[[:space:]]+lifecycle[[:space:]]+(set|transition)
+ros2[[:space:]]+daemon[[:space:]]+(stop|restart)
+ros2[[:space:]]+pkg[[:space:]]+create
+ros2[[:space:]]+control[[:space:]]+(load_controller|unload_controller|switch_controllers|set_controller_state)
